@@ -25,3 +25,4 @@ where $M(t')$ indicates the magnetization value at a given time in terms of Mont
 <img src="results/autocorr_time_T2.5_32.png" alt="Alt Text" width="250" height="250">
 <img src="results/autocorr_time_T2.6_32.png" alt="Alt Text" width="250" height="250">
 </p>
+The calculation at T=3 was chosen as a reference to set at least mc=20 for all future analyses. (This is not the most precise thing, as autocorrelation should enter in the computatio of the error) The evidence of the critical slowing down can be seen as $T=T_c$ is approached
