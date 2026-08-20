@@ -19,4 +19,9 @@ One of the thing we can evaluate is the correlation time $t_c$, computed by anal
 
 $$ \chi(t)=\int dt'[M(t+t')M(t') -\big\langle M \big\rangle^2] $$
 
-where $M(t')$ indicates the magnetization value at a given time in terms of Monte Carlo steps. An exponential decay $\chi(t)\simeq e^{-\frac{t}{t_c}}$ is expected, regulated by the magnitude of $t_c$. The values of $\chi(t)$ at different times are calculated by the program obtained from _autocorr.cpp_ 
+where $M(t')$ indicates the magnetization value at a given time in terms of Monte Carlo steps. An exponential decay $\chi(t)\simeq e^{-\frac{t}{t_c}}$ is expected, regulated by the magnitude of $t_c$. The values of $\chi(t)$ at different times are calculated by the program obtained from _autocorr.cpp_. For instance here I report the study for three different temperatures, along with a fit to obtain $t_c$, done with the script _plot_data.py_
+<p align="center">
+<img src="results/autocorr_time_T3_32.png" alt="Alt Text" width="250" height="250">
+<img src="results/autocorr_time_T2.5_32.png" alt="Alt Text" width="250" height="250">
+<img src="results/autocorr_time_T2.6_32.png" alt="Alt Text" width="250" height="250">
+</p>
