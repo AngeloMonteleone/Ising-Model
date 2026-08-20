@@ -6,10 +6,17 @@ The _Metropolis algorithm_ was implemented on a square lattice of size $N=L\time
 $$ E(\textbraceleft s_i \textbraceright)=\frac{J}{2} \sum_{\langle ij\rangle} s_is_j $$
 
 setting the parameter $J=1$ and the Boltzmann constant $k_B=1$, so that all temperatures are measured in units of $J/k_B$. 
-Before starting the measurements, for every sampled value of the temperature a fixed amount of Monte Carlo thermalization steps are performed. 
+The measurements are performed through program obtained by compiling _meas_corrected.cpp_, for every sampled value of the temperature a fixed amount of Monte Carlo thermalization steps are performed. 
 The measurement procedure for an interval of temperatures $[T_{\text{bottom}},T_{\text{top}}]$ is, starting from $T=T_{\text{top}}$:
 - perform some Monte Carlo steps for thermalization (default at 1000).
 - between each measure perform a number ${\textbf{mc}}$ Monte Carlo steps.
 - perform a number ${\textbf{meas}}$ of measures to compute averages and errors. 
 \end{itemize}
 Then the final spin configuration of the lattice is used as a starting point before thermalizing for the next temperature $T=T_{\text{top}}-\Delta T$. All is repeated until the lowest measuring temperature $T=T_{\text{bottom}}$ is reached.
+
+## Example analysis
+One of the thing we can evaluate is the correlation time $t_c$, computed by analyzing the behavior of the correlation function 
+
+$$ \chi(t)=\int dt'[M(t+t')M(t') -\big\langle M \big\rangle^2] $$
+
+where $M(t')$ indicates the magnetization value at a given time in terms of Monte Carlo steps. An exponential decay $\chi(t)\simeq e^{-\frac{t}{t_c}}$ is expected, regulated by the magnitude of $t_c$. The values of $\chi(t)$ at different times are calculated by the program obtained from _autocorr.cpp_ 
