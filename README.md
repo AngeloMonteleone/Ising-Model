@@ -25,4 +25,22 @@ where $M(t')$ indicates the magnetization value at a given time in terms of Mont
 <img src="results/autocorr_time_T2.5_32.png" alt="Alt Text" width="250" height="250">
 <img src="results/autocorr_time_T2.6_32.png" alt="Alt Text" width="250" height="250">
 </p>
-The calculation at T=3 was chosen as a reference to set at least mc=20 for all future analyses. (This is not the most precise thing, as autocorrelation should enter in the computatio of the error) The evidence of the critical slowing down can be seen as $T=T_c$ is approached
+The calculation at T=3 was chosen as a reference to set at least mc=20 for all future analyses. (This is not the most precise thing, as autocorrelation should enter in the computatio of the error) The evidence of the critical slowing down can be seen as $T=T_c$ is approached.
+
+The code from _meas_corrected.cpp_ computes the quantities:
+- $m=\frac{1}{N}\big<M\big>=\frac{1}{N}\sum_{i=1}^N s_i$
+- $u=\frac{\big<H\big>}{N}$
+- $c_v=\frac{1}{NT^2}(\big<H^2\big>-\big<H\big>^2)=\frac{1}{NT^2}\hat{\sigma}^2[H]$
+- $\chi=\frac{N}{T}(\big<m^2\big>-\big<m\big>^2)=\frac{1}{T}\hat{\sigma}^2[M]$
+
+For instance, by analyzing the region $T\in[0,5]$ and taking measures every $\Delta T=0.1$, besides for the region $T\in[T_c-0.25,T_c+0.25]$ where $\Delta T=0.05$ was chosen, the following behaviors for the thermodynamic quantities where obtained (for different lattice sizes):
+We report the results:
+<p align = "center">
+<img src="results/basic_m_20_300.png" width="250" height="250">
+<img src="results/basic_u_20_300.png" width="250" height="250">
+  </p>
+<p align = "center">
+<img src="results/basic_c_20_300.png" width="250" height="250">
+<img src="results/basic_chi_20_300.png" width="250" height="250">
+</p>
+Plots have been performed using the script _plot_meas.py_
