@@ -1,5 +1,5 @@
 # Ising-Model
-This repository is meant to showcase some codes I wrote to simulate the Ising Model as part of the cource of Cooperative and Critical Phenomena, taken at the **University of the Balearic Islands** during the first semester of A.Y. 2025/26.
+This repository is meant to showcase some codes I wrote to simulate the Ising Model as part of the course of Cooperative and Critical Phenomena, taken at the **University of the Balearic Islands** during the first semester of A.Y. 2025/26.
 ## Code structure: Metropolis algorithm
 The _Metropolis algorithm_ was implemented on a square lattice of size $N=L\times L$ with periodic boundary conditions, for a system governed by the energy:
 
