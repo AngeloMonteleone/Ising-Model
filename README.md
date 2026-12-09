@@ -35,12 +35,19 @@ The code from _meas_corrected.cpp_ computes the quantities:
 
 For instance, by analyzing the region $T\in[0,5]$ and taking measures every $\Delta T=0.1$, besides for the region $T\in[T_c-0.25,T_c+0.25]$ where $\Delta T=0.05$ was chosen, the following behaviors for the thermodynamic quantities where obtained (for different lattice sizes):
 We report the results:
+
 <p align = "center">
 <img src="results/basic_m_20_300.png" width="250" height="250">
 <img src="results/basic_u_20_300.png" width="250" height="250">
   </p>
+  
 <p align = "center">
 <img src="results/basic_c_20_300.png" width="250" height="250">
 <img src="results/basic_chi_20_300.png" width="250" height="250">
 </p>
-Plots have been performed using the script _plot_meas.py_
+
+Plots have been performed using the script _plot_meas.py_. Always using this script, the critical temperature has been computed. At a given lattice size $L$, the critical temperature was taken as the one at which the magnetic susceptibility $\chi$ has a maximum, since it is one of the two diverging quantitites near $T_c$. This way we have some data for the critical temperature as a function of the lattice size $T_c(L)$. Since the true value should be achieved in the limit $L\to\infty$, we plotted $T_c$ as a function of $\frac{1}{L}$ and performed a linear fit, so that we could extrapolate the value with abscissa $\frac{1}{L}=0$ as the value corresponding to the continuum limit.
+
+<p align="center">
+<img src="results/Critical_Temp_20_300.png" alt="Alt Text" width="350" height="350">
+</p>
