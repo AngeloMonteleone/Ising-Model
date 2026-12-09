@@ -51,3 +51,19 @@ Plots have been performed using the script _plot_meas.py_. Always using this scr
 <p align="center">
 <img src="results/Critical_Temp_20_300.png" alt="Alt Text" width="350" height="350">
 </p>
+
+The different thermodynamic quantities should follow a relation $(-t)^E$, where $t=\frac{T-T_c}{T_c}$ and $E$ is the given critical exponent. By plotting the data in a log-log scale and performing linear fit we can extract the values for the exponents for the quantities of interest in this analysis. This graphs have been produced with the code _crit_region_v2.py_ using the data from the file _50_100_testdata_80_critical.txt_ for all except for the correlation length $\xi$. To compute this last quantity instead, we used the code _corr_length.py_ with the data _scaling_xi_L/bis50_100_testcorr_func_64_critical.txt_. The python script in this case computes the correlation funcion:
+
+$$ g(r)=\langle(s_i-m)(s_j-m)\rangle\simeq e^{-\frac{r}{\xi}} $$
+
+where $s_i,s_j$ are the spins at the i-th and j-th sites of the lattice and $r=\sqrt{(x_i-x_j)^2 + (y_i-y_j)^2}$ is the distance between them. 
+
+<p align = "center">
+<img src="results/m_crit_50_100_80.png" width="250" height="250">
+<img src="results/nu_50_100_64.png" width="250" height="250">
+</p>
+
+<p align = "center">
+<img src="results/c_crit_50_100_80.png" width="250" height="250">
+<img src="results/chi_crit_50_100_80.png" width="250" height="250">
+</p>
