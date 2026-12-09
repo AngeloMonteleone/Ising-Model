@@ -9,6 +9,12 @@
 #define L 64
 #define REQUIRED 4
 
+//DESCRIPTION: this code simulates the ising model on a square lattice and computes some themodynamic quantities at different values of the temperature:
+//-magnetization
+//-internal energy and specific heat
+//-magnetic susceptibility
+//-correlation function of spins g(r)=<(s_i-m)(s_j-m)> with r the distance between spins on i-th and j-th site
+
 using namespace std;
 
 typedef long double ld;
@@ -157,15 +163,12 @@ int main(int argc, char** argv){
     double mag_increm = 0.0;
     double mag2 = 0.0;
     double mag_dev = 0.0;
-    // double mag2_dev = 0.0;
     double mag4 = 0.0;
 
     double internal_energy_increm = 0.0;
     double internal_energy = 0.0;
     double internal_energy_dev = 0.0;
     double internal_energy2 = 0.0;
-    // double internal_energy2_dev = 0.0;
-    // double internal_energy4 = 0.0;
     
     double specific_heat = 0.0;
     double specific_heat_dev = 0.0;
@@ -173,19 +176,12 @@ int main(int argc, char** argv){
     double suscept = 0.0;
     double suscept_dev = 0.0;
 
-    double fourth_cumulant = 0.0;
-
     ofstream measurements;
     if(study_crit_reg)
         measurements.open("testdata_" + to_string(L) + "_critical.txt");
     else
         measurements.open("testdata_" + to_string(L) + ".txt");
 
-    // ofstream cumul4;
-    // if(study_crit_reg)
-    //     cumul4.open("testcumul_" + to_string(L) + "_critical.txt");
-    // else
-    //     cumul4.open("testcumul_" + to_string(L) + ".txt");
 
     ofstream corr_func;
     if(study_crit_reg)
@@ -195,7 +191,7 @@ int main(int argc, char** argv){
 
     double T;
     int thermalization_steps = 1000;
-    double dE;
+    // double dE;
     int i,j,s;
     double increm = 0.1;
     double critical_region = 0.25;
@@ -203,13 +199,11 @@ int main(int argc, char** argv){
 
     vector<double> g(L,0);
     vector<double> g_avg(L,0);
-    // vector<vector<double>> g(L, vector<double>(L,0));
-    // vector<vector<double>> g_avg(L, vector<double>(L,0));
 
     sint s0,i0=0,j0=0;
     int j_r;
-    double delta_r=1,r_euclid;
-    int count = 0;
+    // double delta_r=1,r_euclid;
+    // int count = 0;
 
     double start_T;
     double end_T;
@@ -233,13 +227,6 @@ int main(int argc, char** argv){
         std::cout << "measuring T=" << T << endl;
         
         //compute the possible values of the acceptance probability beforehand
-        // h_values.clear();
-        // for(auto& el:sum_values){
-        //     exp_value=expl(-2*(J/T)*el);
-        //     // std::cout << exp_value <<endl;
-        //     h_values.push_back((exp_value<1)?exp_value:1);
-        // }
-
         h_values = vector<double>(5);
         for(int sumind = 0; sumind<5;sumind++){
             exp_value=expl(-2*(J/T)*sum_values[sumind]);
@@ -273,15 +260,12 @@ int main(int argc, char** argv){
         mag_increm = 0.0;
         mag2 = 0.0;
         mag_dev = 0.0;
-        // mag2_dev = 0.0;
         mag4 = 0.0;
 
         internal_energy_increm = 0.0;
         internal_energy = 0.0;
         internal_energy_dev = 0.0;
         internal_energy2 = 0.0;
-        // internal_energy2_dev = 0.0;
-        // internal_energy4 = 0.0;
         
         specific_heat = 0.0;
         specific_heat_dev = 0.0;
@@ -289,26 +273,20 @@ int main(int argc, char** argv){
         suscept = 0.0;
         suscept_dev = 0.0;
 
-        fourth_cumulant = 0.0;
         g_avg = vector<double>(L,0);
-        // g_avg = vector<vector<double>>(L,vector<double>(L,0));
 
         for(int meas = 0; meas < m; meas++){
             g = vector<double>(L,0);
-            // g = vector<vector<double>>(L,vector<double>(L,0));
             for(int step = 0; step<mc*N;step++){
                 nn_sum=0;
                 i_to_flip = rand()%L;
                 j_to_flip = rand()%L;
-                // neighbors = nn_list(i_to_flip,j_to_flip);
                 neighbors = all_nn[i_to_flip][j_to_flip];
                 for(auto& el : neighbors){
                     // cout << "\t s(" << el[0] << "," << el[1] << ")" << "= " << test_matrix[el[0]][el[1]] << endl;
                     nn_sum+=test_matrix[el[0]][el[1]];
-                    // cout << "nn_sum: " << nn_sum << endl;
                 }
                 nn_sum*=test_matrix[i_to_flip][j_to_flip];
-                // cout << "chosen index:" << (nn_sum+4)/2 << endl;
                 //(nn_sum+4)/2 maps {-4,-2,0,2,4} to {0,1,2,3,4} so that we can acces the corresponding value for the acceptance
                 if(uniform(0,1)<h_values[(nn_sum+4)/2]){
                     test_matrix[i_to_flip][j_to_flip]*=(-1);
@@ -322,34 +300,7 @@ int main(int argc, char** argv){
             internal_energy_increm=energy(test_matrix,all_nn);
             internal_energy+=internal_energy_increm;
             internal_energy2+=internal_energy_increm*internal_energy_increm;
-            // internal_energy4+=pow(internal_energy_increm,4);
-            //VERSIONE 3
-            // s0 = test_matrix[i0][j0];
-            // for(int i = 0; i < L; i++){
-            //         for(int j = 0; j < L; j++){
-            //             // r_euclid = sqrt(pow((i-i0)%(L/2),2)+pow((j-j0)%(L/2),2));
-            //             g[i][j]+= (s0-mag_increm)*(test_matrix[i][j]-mag_increm);
-            //         }
-            //     }
-            //VERSIONE 2
             s0 = test_matrix[i0][j0];
-            // for(int r = 0; r < L; r++){
-            //     count = 0;
-            //     for(int i = 0; i < L; i++){
-            //         for(int j = 0; j < L; j++){
-            //             r_euclid = sqrt(pow((i-i0)%(L/2),2)+pow((j-j0)%(L/2),2));
-            //             if(r_euclid>r && r_euclid<(r+delta_r)){
-            //                 count++;
-            //                 g[r] += (test_matrix[i][j]-mag_increm)*(s0-mag_increm);    
-            //             }
-            //             // int j_r = (j + r) % L;
-            //             // g[r] += s0 * test_matrix[i][j_r];
-            //         }
-            //     }
-            //     // cout << "r: " << r << ", count: " << count << endl;
-            //     if(count!=0)
-            //         g_avg[r] += g[r]/count;
-            // }
             //VERSIONE 1
             for(int i=0; i<L; i++){
                 for(int j=0; j<L; j++){
@@ -359,23 +310,18 @@ int main(int argc, char** argv){
                     for(int r=0; r<L; r++){
                         j_r = (j+r)%L;
                         g[r] += s0*test_matrix[i][j_r];
-                        // g[r] += (test_matrix[i][j_r]-mag_increm)*(s0-mag_increm);
                     }
                 }
             }
             for(int r=0; r<L; r++)
                 g_avg[r]+=g[r]/(double)(L*L) - mag_increm*mag_increm;
-                // g_avg[r] += g[r]/(double)(L*L);
         }
         mag/=m;
         mag2/=m;
         mag4/=m;
-        // mag_error=sqrt((mag2-mag*mag)/m);
         mag_dev=(mag2-mag*mag);
         internal_energy/=m;
         internal_energy2/=m;
-        // internal_energy4/=m;
-        // internal_energy_error=sqrt((internal_energy2-internal_energy*internal_energy)/m);
         
         internal_energy_dev=(internal_energy2-internal_energy*internal_energy);
         specific_heat = internal_energy_dev/(T*T);
@@ -383,35 +329,17 @@ int main(int argc, char** argv){
         suscept = mag_dev*N/T;
         suscept_dev = suscept/sqrt(2*m);
 
-        fourth_cumulant = 1-mag4/(3*mag2*mag2);
-        //NOTE: there are two things missing here:
-        //-correlation time of an observable to use the proper error
         measurements << T << " " << mag << " " << sqrt(mag_dev/m) << " " << internal_energy << " " << sqrt(internal_energy_dev/m) << " " << specific_heat << " " << specific_heat_dev << " " << suscept << " " << suscept_dev << endl;
-        //NOTE: also in the fourth cumulant I am missing the error for the moment
-        // cumul4 << T << " " << fourth_cumulant << " " << 0 << endl;
-        // std::cout << "\tm +- dm = " << mag << "+-" << mag_error << endl;
-        // std::cout << "\tu +- du = " << internal_energy/N << "+-" << internal_energy_error/N << endl;
-        //VERSIONI 1 E 2
+
         corr_func << T << " ";
         for(int r = 0; r < L; r++){
             g_avg[r]/=m;
             corr_func << g_avg[r] << " ";
         }
         corr_func << endl;
-        //VERSIONE 3
-        // corr_func << T << endl;
-        // for(int i = 0; i < L; i++){
-        //     for(int j = 0; j < L; j++){
-        //         r_euclid = sqrt(pow((i-i0),2)+pow((j-j0),2));
-        //         g_avg[i][j] = g[i][j]/m;
-        //         corr_func << r_euclid << " " <<  g_avg[i][j] << endl; 
-        //     }
-        // }
-        // corr_func << "BREAK\n";
     }
     std::cout <<"elapsed: " << runtime(start) << endl;
     measurements.close();
-    // cumul4.close();
     corr_func.close();
     return 0;
 }
